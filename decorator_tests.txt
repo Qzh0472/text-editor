@@ -1,0 +1,3 @@
+src/test/java/com/qz/editor/unit/decorator/BorderDecoratorTest.java
+src/test/java/com/qz/editor/unit/decorator/DecoratedTextEditorTest.java
+src/test/java/com/qz/editor/unit/decorator/LineNumberDecoratorTest.java

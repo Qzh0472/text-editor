@@ -2,6 +2,8 @@ package com.qz.editor.command.impl.text;
 
 import com.qz.editor.command.Command;
 import com.qz.editor.editor.TextEditor;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * 替换文本命令
@@ -14,8 +16,7 @@ public class ReplaceCommand implements Command {
     private int column;
     private int length;
     private String newText;
-    private String originalText; // 被替换的原始文本
-    private String originalLine; // 原始行内容
+    private List<String> originalDocument; // 保存整个文档状态用于撤销
     
     public ReplaceCommand(TextEditor editor, int line, int column, int length, String newText) {
         this.editor = editor;
@@ -51,40 +52,28 @@ public class ReplaceCommand implements Command {
                     String.format("替换长度超出行尾: 行%d, 位置%d, 长度%d, 行长度%d", 
                                 line, column, length, currentLine.length()));
             }
-            
-            // 保存原始行内容和被替换的文本
-            originalLine = currentLine;
-            originalText = currentLine.substring(column - 1, column - 1 + length);
-        } else {
-            // length == 0 的情况，相当于插入
-            originalLine = editor.getLine(line);
-            originalText = "";
         }
+        
+        // 保存整个文档的原始状态用于撤销
+        saveOriginalState();
         
         // 执行替换操作
         editor.replace(line, column, length, newText);
     }
     
+    private void saveOriginalState() {
+        originalDocument = new ArrayList<>();
+        for (int i = 1; i <= editor.getLineCount(); i++) {
+            originalDocument.add(editor.getLine(i));
+        }
+    }
+    
     @Override
     public void undo() {
-        if (editor == null || originalLine == null) return;
+        if (editor == null || originalDocument == null) return;
         
-        // 恢复原始文本
-        if (line >= 1 && line <= editor.getLineCount()) {
-            // 获取当前行（替换后的行）
-            String currentLine = editor.getLine(line);
-            
-            // 计算新文本的长度
-            int newTextLength = newText.length();
-            
-            // 重建原始行：删除新插入的文本，恢复原始文本
-            String beforeReplace = currentLine.substring(0, column - 1);
-            String afterReplace = currentLine.substring(column - 1 + newTextLength);
-            String restoredLine = beforeReplace + originalText + afterReplace;
-            
-            // 设置回原始行
-            editor.setLine(line, restoredLine);
-        }
+        // 直接恢复整个文档的原始状态
+        editor.setLines(new ArrayList<>(originalDocument));
     }
     
     @Override
@@ -139,11 +128,7 @@ public class ReplaceCommand implements Command {
         return newText;
     }
     
-    public String getOriginalText() {
-        return originalText;
-    }
-    
-    public String getOriginalLine() {
-        return originalLine;
+    public List<String> getOriginalDocument() {
+        return originalDocument;
     }
 }

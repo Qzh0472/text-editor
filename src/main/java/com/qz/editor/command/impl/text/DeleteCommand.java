@@ -2,6 +2,8 @@ package com.qz.editor.command.impl.text;
 
 import com.qz.editor.command.Command;
 import com.qz.editor.editor.TextEditor;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * 删除文本命令
@@ -12,8 +14,7 @@ public class DeleteCommand implements Command {
     private int line;
     private int column;
     private int length;
-    private String deletedText; // 用于撤销操作
-    private String originalLine; // 原始行内容
+    private List<String> originalDocument; // 保存整个文档状态用于撤销
     
     public DeleteCommand(TextEditor editor, int line, int column, int length) {
         this.editor = editor;
@@ -45,31 +46,35 @@ public class DeleteCommand implements Command {
                             line, column, length, currentLine.length()));
         }
         
-        // 保存原始行内容和被删除的文本
-        originalLine = currentLine;
-        deletedText = currentLine.substring(column - 1, column - 1 + length);
+        // 保存整个文档的原始状态用于撤销
+        saveOriginalState();
         
         // 执行删除操作
         editor.delete(line, column, length);
     }
     
+    private void saveOriginalState() {
+        originalDocument = new ArrayList<>();
+        for (int i = 1; i <= editor.getLineCount(); i++) {
+            originalDocument.add(editor.getLine(i));
+        }
+    }
+    
     @Override
     public void undo() {
-        if (editor == null || deletedText == null || originalLine == null) return;
+        System.out.println("DEBUG: 开始撤销操作");
+        System.out.println("DEBUG: originalDocument = " + originalDocument);
         
-        // 恢复被删除的文本
-        if (line >= 1 && line <= editor.getLineCount()) {
-            // 获取当前行（删除后的行）
-            String currentLine = editor.getLine(line);
-            
-            // 重建原始行：在删除位置插入被删除的文本
-            String beforeDelete = currentLine.substring(0, column - 1);
-            String afterDelete = currentLine.substring(column - 1);
-            String restoredLine = beforeDelete + deletedText + afterDelete;
-            
-            // 设置回原始行
-            editor.setLine(line, restoredLine);
+        if (editor == null || originalDocument == null) {
+            System.out.println("DEBUG: 撤销条件不满足");
+            return;
         }
+        
+        // 使用 setLines 恢复整个文档状态
+        System.out.println("DEBUG: 调用 editor.setLines() 恢复文档");
+        editor.setLines(new ArrayList<>(originalDocument));
+        
+        System.out.println("DEBUG: 撤销完成，检查第1行: " + editor.getLine(1));
     }
     
     @Override
@@ -85,7 +90,7 @@ public class DeleteCommand implements Command {
     @Override
     public boolean requiresConfirmation() {
         // 删除操作可能需要确认，特别是删除大量文本时
-        return length > 10; // 如果删除长度超过10个字符，建议确认
+        return length > 10;
     }
     
     // Getter方法用于测试和调试
@@ -101,11 +106,7 @@ public class DeleteCommand implements Command {
         return length;
     }
     
-    public String getDeletedText() {
-        return deletedText;
-    }
-    
-    public String getOriginalLine() {
-        return originalLine;
+    public List<String> getOriginalDocument() {
+        return originalDocument;
     }
 }

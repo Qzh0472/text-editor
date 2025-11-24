@@ -1,0 +1,4 @@
+src/test/java/com/qz/editor/integration/CommandExecutorIntegrationTest.java
+src/test/java/com/qz/editor/integration/LoggingIntegrationTest.java
+src/test/java/com/qz/editor/integration/ObserverPatternTest.java
+src/test/java/com/qz/editor/integration/WorkspaceIntegrationTest.java

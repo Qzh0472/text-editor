@@ -2,6 +2,8 @@ package com.qz.editor.command.impl.text;
 
 import com.qz.editor.command.Command;
 import com.qz.editor.editor.TextEditor;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * 插入文本命令
@@ -12,7 +14,8 @@ public class InsertCommand implements Command {
     private int line;
     private int column;
     private String text;
-    private String originalLine; // 用于撤销操作
+    private List<String> originalDocument; // 保存整个文档状态用于撤销
+    private int originalLineCount;
     
     public InsertCommand(TextEditor editor, int line, int column, String text) {
         this.editor = editor;
@@ -36,35 +39,32 @@ public class InsertCommand implements Command {
                 String.format("插入位置无效: 行%d, 列%d", line, column));
         }
         
-        // 保存原始行内容用于撤销
-        if (line >= 1 && line <= editor.getLineCount()) {
-            originalLine = editor.getLine(line);
-        }
+        // 保存整个文档的原始状态用于撤销
+        saveOriginalState();
         
         // 执行插入操作
         editor.insert(line, column, text);
     }
     
+    private void saveOriginalState() {
+        originalLineCount = editor.getLineCount();
+        originalDocument = new ArrayList<>();
+        for (int i = 1; i <= originalLineCount; i++) {
+            originalDocument.add(editor.getLine(i));
+        }
+    }
+    
+    private void restoreOriginalState() {
+        // 通过设置行来恢复原始状态
+        editor.setLines(new ArrayList<>(originalDocument));
+    }
+    
     @Override
     public void undo() {
-        if (editor == null || originalLine == null) return;
+        if (editor == null || originalDocument == null) return;
         
-        // 恢复原始行内容
-        if (line >= 1 && line <= editor.getLineCount()) {
-            // 获取当前行（插入后的行）
-            String currentLine = editor.getLine(line);
-            
-            // 计算插入文本的长度
-            int insertLength = text.length();
-            
-            // 重建原始行：删除插入的文本
-            String beforeInsert = currentLine.substring(0, column - 1);
-            String afterInsert = currentLine.substring(column - 1 + insertLength);
-            String restoredLine = beforeInsert + afterInsert;
-            
-            // 设置回原始行
-            editor.setLine(line, restoredLine);
-        }
+        // 直接恢复整个文档的原始状态
+        restoreOriginalState();
     }
     
     @Override
@@ -90,7 +90,7 @@ public class InsertCommand implements Command {
         return text;
     }
     
-    public String getOriginalLine() {
-        return originalLine;
+    public List<String> getOriginalDocument() {
+        return originalDocument;
     }
 }

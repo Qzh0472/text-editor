@@ -146,6 +146,12 @@ public class TextEditorImpl implements TextEditor {
         if (text == null) {
             throw new IllegalArgumentException("插入文本不能为null");
         }
+
+        // 如果文本包含换行符，需要特殊处理
+        if (text.contains("\n")) {
+            insertWithNewlines(line, col, text);
+            return;
+        }
         
         String currentLine = lines.get(line - 1);
         StringBuilder newLine = new StringBuilder();
@@ -166,6 +172,53 @@ public class TextEditorImpl implements TextEditor {
         lines.set(line - 1, newLine.toString());
         modified = true;
     }
+
+/**
+ * 处理包含换行符的插入操作
+ */
+private void insertWithNewlines(int line, int col, String text) {
+    String currentLine = lines.get(line - 1);
+    
+    // 分割插入的文本
+    String[] textLines = text.split("\n", -1); // -1 保留末尾空字符串
+    
+    // 第一行：当前行的前半部分（到插入位置之前） + 插入文本的第一行
+    String firstPart = col > 1 ? currentLine.substring(0, col - 1) : "";
+    String firstLine = firstPart + textLines[0];
+    
+    // 最后一行：插入文本的最后一行 + 当前行的后半部分（从插入位置开始）
+    // 注意：这里的关键是 col - 1 是插入位置，我们需要保留从插入位置开始的所有内容
+    String lastPart = currentLine.substring(col - 1);
+    String lastLine = textLines[textLines.length - 1] + lastPart;
+    
+    // 构建新的行列表
+    List<String> newLines = new ArrayList<>();
+    
+    // 添加插入位置之前的所有行
+    for (int i = 0; i < line - 1; i++) {
+        newLines.add(lines.get(i));
+    }
+    
+    // 添加第一行
+    newLines.add(firstLine);
+    
+    // 添加中间的行（如果有）
+    for (int i = 1; i < textLines.length - 1; i++) {
+        newLines.add(textLines[i]);
+    }
+    
+    // 添加最后一行
+    newLines.add(lastLine);
+    
+    // 添加插入位置之后的所有行
+    for (int i = line; i < lines.size(); i++) {
+        newLines.add(lines.get(i));
+    }
+    
+    // 更新行列表
+    lines = newLines;
+    modified = true;
+}
     
     @Override
     public void delete(int line, int col, int length) {
