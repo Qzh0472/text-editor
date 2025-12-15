@@ -1,3 +1,0 @@
-src/test/java/com/qz/editor/unit/command/logging/LogOffCommandTest.java
-src/test/java/com/qz/editor/unit/command/logging/LogOnCommandTest.java
-src/test/java/com/qz/editor/unit/command/logging/LogShowCommandTest.java

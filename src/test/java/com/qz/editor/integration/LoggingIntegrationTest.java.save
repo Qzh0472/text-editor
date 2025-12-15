@@ -1,0 +1,163 @@
+import com.qz.editor.command.impl.workspace.InitCommand;
+# 手动修复 ObserverPatternTest.java
+nano src/test/java/com/qz/editor/integration/ObserverPatternTest.java
+package com.qz.editor.integration;
+
+import com.qz.editor.workspace.Workspace;
+
+import com.qz.editor.command.impl.logging.LogOnCommand;
+import com.qz.editor.command.impl.logging.LogOffCommand;
+import com.qz.editor.command.impl.logging.LogShowCommand;
+import com.qz.editor.command.impl.text.AppendCommand;
+import com.qz.editor.command.impl.workspace.LoadCommand;
+import com.qz.editor.observer.CommandEvent;
+import com.qz.editor.observer.CommandListener;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
+import static org.junit.jupiter.api.Assertions.*;
+
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
+
+public class LoggingIntegrationTest {
+    
+    private Workspace workspace;
+    private List<CommandEvent> loggedEvents;
+    
+    @TempDir
+    Path tempDir;
+    
+    @BeforeEach
+    void setUp() {
+        workspace = new Workspace();
+        loggedEvents = new ArrayList<>();
+        
+        // 启用全局日志并添加监听器
+        workspace.setGlobalLoggingEnabled(true);
+        workspace.addListener(new CommandListener() {
+            @Override
+            public void onCommandEvent(CommandEvent event) {
+                loggedEvents.add(event);
+            }
+        });
+    }
+    
+    @Test
+    void testLoggingWorkflow() throws IOException {
+        // 创建测试文件
+        Path testFile = tempDir.resolve("test.txt");
+        Files.write(testFile, "Initial content".getBytes());
+        
+        // 1. 启用文件日志
+        workspace.executeCommand(new LogOnCommand(workspace, testFile.toString()));
+        assertTrue(workspace.isLoggingEnabledForFile(testFile.toString()));
+        
+        // 2. 加载文件并执行操作
+        workspace.executeCommand(new LoadCommand(workspace, testFile.toString()));
+        workspace.executeCommand(new AppendCommand(workspace.getActiveEditor(), "\nAppended content"));
+        
+        // 3. 验证命令事件被记录
+        assertFalse(loggedEvents.isEmpty());
+        assertTrue(loggedEvents.stream().anyMatch(e -> 
+            e.getCommandDescription() != null && e.getCommandDescription().contains("append")));
+        
+        // 4. 禁用日志
+        workspace.executeCommand(new LogOffCommand(workspace, testFile.toString()));
+        assertFalse(workspace.isLoggingEnabledForFile(testFile.toString()));
+        
+        // 5. 执行更多操作（不应该记录到日志）
+        int previousEventCount = loggedEvents.size();
+        workspace.executeCommand(new AppendCommand(workspace.getActiveEditor(), "\nMore content"));
+        
+        // 事件仍然会增加（因为全局监听器），但文件日志应该停止
+        assertTrue(loggedEvents.size() > previousEventCount);
+    }
+    
+    @Test
+    void testLogShowCommand() throws IOException {
+        Path testFile = tempDir.resolve("showtest.txt");
+        Files.write(testFile, "Test content".getBytes());
+        
+        // 启用日志并执行一些操作
+        workspace.executeCommand(new LogOnCommand(workspace, testFile.toString()));
+        workspace.executeCommand(new LoadCommand(workspace, testFile.toString()));
+        workspace.executeCommand(new AppendCommand(workspace.getActiveEditor(), " modified"));
+        
+        // 测试日志显示命令（主要验证不抛出异常）
+        LogShowCommand showCommand = new LogShowCommand(testFile.toString());
+        assertDoesNotThrow(() -> showCommand.execute());
+        
+        // 测试不存在的文件
+        LogShowCommand showNonexistent = new LogShowCommand("nonexistent.txt");
+        assertDoesNotThrow(() -> showNonexistent.execute());
+    }
+    
+    @Test
+    void testLoggingWithMultipleFiles() throws IOException {
+        Path file1 = tempDir.resolve("file1.txt");
+        Path file2 = tempDir.resolve("file2.txt");
+        Files.write(file1, "File 1".getBytes());
+        Files.write(file2, "File 2".getBytes());
+        
+        // 为不同文件启用/禁用日志
+        workspace.executeCommand(new LogOnCommand(workspace, file1.toString()));
+        workspace.executeCommand(new LogOffCommand(workspace, file2.toString()));
+        
+        assertTrue(workspace.isLoggingEnabledForFile(file1.toString()));
+        assertFalse(workspace.isLoggingEnabledForFile(file2.toString()));
+        
+        // 加载两个文件并执行操作
+        workspace.executeCommand(new LoadCommand(workspace, file1.toString()));
+        workspace.executeCommand(new LoadCommand(workspace, file2.toString()));
+        
+        // 两个文件的操作都应该触发事件（全局日志启用）
+        assertTrue(loggedEvents.size() >= 2);
+    }
+    
+    @Test
+    void testLoggingUndoRedo() throws IOException {
+        Path testFile = tempDir.resolve("undotest.txt");
+        Files.write(testFile, "Initial".getBytes());
+        
+        workspace.executeCommand(new LogOnCommand(workspace, testFile.toString()));
+        workspace.executeCommand(new LoadCommand(workspace, testFile.toString()));
+        
+        // 记录初始事件数量
+        int initialEventCount = loggedEvents.size();
+        
+        // 执行一些操作
+        workspace.executeCommand(new AppendCommand(workspace.getActiveEditor(), " text"));
+        
+        // 撤销操作
+        workspace.executeCommand(new com.qz.editor.command.impl.workspace.UndoCommand(workspace));
+        
+        // 验证撤销事件被记录
+        assertTrue(loggedEvents.size() > initialEventCount);
+        assertTrue(loggedEvents.stream().anyMatch(e -> 
+            e.getEventType() == CommandEvent.EventType.UNDO));
+    }
+    
+    @Test
+    void testGlobalLoggingControl() {
+        // 测试全局日志启用/禁用
+        workspace.setGlobalLoggingEnabled(false);
+        
+        // 执行操作（不应该记录事件）
+        workspace.executeCommand(new InitCommand(workspace, "test.txt"));
+        
+        // 由于全局日志禁用，事件列表应该为空
+        // 注意：这里可能有其他事件，我们主要验证没有新的事件被添加
+        // 实际测试中可能需要更精确的验证
+        
+        // 重新启用全局日志
+        workspace.setGlobalLoggingEnabled(true);
+        workspace.executeCommand(new AppendCommand(workspace.getActiveEditor(), "content"));
+        
+        // 现在应该有事件被记录
+        assertFalse(loggedEvents.isEmpty());
+    }
+}

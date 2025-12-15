@@ -1,8 +1,0 @@
-src/test/java/com/qz/editor/unit/command/workspace/CloseCommandTest.java
-src/test/java/com/qz/editor/unit/command/workspace/EditCommandTest.java
-src/test/java/com/qz/editor/unit/command/workspace/ExitCommandTest.java
-src/test/java/com/qz/editor/unit/command/workspace/InitCommandTest.java
-src/test/java/com/qz/editor/unit/command/workspace/LoadCommandTest.java
-src/test/java/com/qz/editor/unit/command/workspace/RedoCommandTest.java
-src/test/java/com/qz/editor/unit/command/workspace/SaveCommandTest.java
-src/test/java/com/qz/editor/unit/command/workspace/UndoCommandTest.java

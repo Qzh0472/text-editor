@@ -1,0 +1,233 @@
+=== 测试报告 ===
+生成时间: Mon Nov 24 22:07:15 CST 2025
+====
+已加载文件: test.txt
+已加载文件: test.txt
+已关闭文件: test.txt
+没有可重做的命令
+没有可撤销的命令
+没有可撤销的命令
+没有可重做的命令
+已加载文件: test.txt
+已关闭文件: test.txt
+已加载文件: test.txt
+已关闭文件: test.txt
+已加载文件: test.txt
+文件已修改，是否保存? (y/n)
+已关闭文件: test.txt
+已加载文件: test.txt
+已加载文件: /tmp/junit527465338007803028/file1.txt
+已加载文件: /tmp/junit527465338007803028/file2.txt
+已启用日志记录: /tmp/junit527465338007803028/file1.txt
+已禁用日志记录: /tmp/junit527465338007803028/file2.txt
+已切换到文件: /tmp/junit527465338007803028/file2.txt
+已切换到文件: /tmp/junit527465338007803028/file1.txt
+已加载文件: /tmp/junit3339402337410297204/undo_log.txt
+已启用日志记录: /tmp/junit3339402337410297204/undo_log.txt
+执行命令: log-on /tmp/junit3339402337410297204/undo_log.txt
+已禁用日志记录: /tmp/junit3339402337410297204/undo_log.txt
+撤销命令: log-on /tmp/junit3339402337410297204/undo_log.txt
+已启用日志记录: /tmp/junit3339402337410297204/undo_log.txt
+重做命令: log-on /tmp/junit3339402337410297204/undo_log.txt
+已加载文件: /tmp/junit462786512398362755/test_log.txt
+已启用日志记录: /tmp/junit462786512398362755/test_log.txt
+执行命令: log-on /tmp/junit462786512398362755/test_log.txt
+执行命令: append "Test content"
+已禁用日志记录: /tmp/junit462786512398362755/test_log.txt
+执行命令: log-off /tmp/junit462786512398362755/test_log.txt
+检测到日志标记，已自动启用日志: /tmp/junit12769391030864987068/auto_log.txt
+已加载文件: /tmp/junit12769391030864987068/auto_log.txt
+已加载文件: /tmp/junit2854713763866710293/global_log.txt
+已保存文件: /tmp/junit2854713763866710293/global_log.txt
+已加载文件: test.txt
+已保存文件: test.txt
+已加载文件: test.txt
+已保存文件: test.txt
+2: Line 2
+3: Line 3
+1: Line 1
+2: Line 2
+3: Line 3
+日志文件不存在: .test.txt.log
+日志文件不存在: .test.txt.log
+日志文件不存在: .nonexistent.txt.log
+错误: 未指定文件路径
+执行命令: append "Line 1"
+执行命令: append "Line 2"
+执行命令: append "Line 3"
+撤销命令: append "Line 3"
+撤销命令: append "Line 2"
+执行命令: append "Test Line"
+命令执行失败: append "null"
+错误信息: 追加文本不能为null
+执行命令: append "First Line"
+撤销命令: append "First Line"
+重做命令: append "First Line"
+执行命令: append "Line 1"
+执行命令: append "Line 2"
+已加载文件: test.txt
+已启用日志记录: test.txt
+已禁用日志记录: test.txt
+已加载文件: test.txt
+已启用日志记录: test.txt
+已加载文件: test.txt
+已启用日志记录: test.txt
+已加载文件: test.txt
+已启用日志记录: test.txt
+DEBUG: 开始撤销操作
+DEBUG: originalDocument = [Hello World]
+DEBUG: 调用 editor.setLines() 恢复文档
+DEBUG: 撤销完成，检查第1行: Hello World
+已创建新文件: newfile.txt
+文件已修改，是否保存? (y/n)
+已关闭文件: newfile.txt
+已创建新文件: newfile.txt (启用日志)
+已创建新文件: newfile.txt
+执行命令: append "Test content"
+撤销命令: append "Test content"
+重做命令: append "Test content"
+[DEBUG] [2025-11-24T22:07:18.242474] BEFORE_EXECUTE: append "Test log"
+[INFO] [2025-11-24T22:07:18.259154] AFTER_EXECUTE: append "Test log"
+执行命令: append "Test log"
+执行命令: append "Test content"
+命令执行失败: append "Test"
+错误信息: 编辑器未初始化
+已创建新文件: test_observer.txt
+已保存文件: test_observer.txt
+执行命令: append "Test"
+执行命令: append "Test"
+执行命令: append "Test"
+执行命令: append "Test"
+已加载文件: file1.txt
+已加载文件: file2.txt
+已切换到文件: file2.txt
+已加载文件: file1.txt
+已加载文件: file2.txt
+已切换到文件: file2.txt
+已加载文件: file1.txt
+已加载文件: file2.txt
+已切换到文件: file2.txt
+已切换到文件: file2.txt
+已加载文件: test.txt
+已启用日志记录: test.txt
+已禁用日志记录: test.txt
+已加载文件: test.txt
+已启用日志记录: test.txt
+已禁用日志记录: test.txt
+已加载文件: test.txt
+已启用日志记录: test.txt
+已禁用日志记录: test.txt
+已加载文件: test.txt
+已禁用日志记录: test.txt
+已加载文件: test.txt
+已启用日志记录: test.txt
+已禁用日志记录: test.txt
+已启用日志记录: test.txt
+会话开始: session_1763993238420
+开始时间: 2025-11-24 22:07:18
+从文件加载工作区状态: .editor_workspace
+工作区状态已恢复
+已恢复工作区状态
+已加载文件: /tmp/junit12089429050231478486/multi1.txt
+已加载文件: /tmp/junit12089429050231478486/multi2.txt
+已加载文件: /tmp/junit12089429050231478486/multi3.txt
+已切换到文件: /tmp/junit12089429050231478486/multi2.txt
+已切换到文件: /tmp/junit12089429050231478486/multi3.txt
+已关闭文件: /tmp/junit12089429050231478486/multi1.txt
+会话开始: session_1763993238450
+开始时间: 2025-11-24 22:07:18
+从文件加载工作区状态: .editor_workspace
+工作区状态已恢复
+已恢复工作区状态
+已创建新文件: /tmp/junit13591256295965130189/new_file.txt (启用日志)
+会话开始: session_1763993238459
+开始时间: 2025-11-24 22:07:18
+从文件加载工作区状态: .editor_workspace
+工作区状态已恢复
+已恢复工作区状态
+已加载文件: /tmp/junit3055469085386674730/undo_workspace.txt
+执行命令: append "Line 2"
+执行命令: append "Line 3"
+撤销命令: append "Line 3"
+撤销命令: append "Line 2"
+重做命令: append "Line 2"
+重做命令: append "Line 3"
+会话开始: session_1763993238470
+开始时间: 2025-11-24 22:07:18
+从文件加载工作区状态: .editor_workspace
+工作区状态已恢复
+已恢复工作区状态
+已加载文件: /tmp/junit15071679478601432883/close_test.txt
+文件已修改，是否保存? (y/n)
+已关闭文件: /tmp/junit15071679478601432883/close_test.txt
+会话开始: session_1763993238478
+开始时间: 2025-11-24 22:07:18
+从文件加载工作区状态: .editor_workspace
+工作区状态已恢复
+已恢复工作区状态
+已加载文件: /tmp/junit17237067948971697945/command_test.txt
+执行命令: append "Appended line"
+已保存文件: /tmp/junit17237067948971697945/command_test.txt
+会话开始: session_1763993238487
+开始时间: 2025-11-24 22:07:18
+从文件加载工作区状态: .editor_workspace
+工作区状态已恢复
+已恢复工作区状态
+已加载文件: /tmp/junit13002112333713547226/memento_test.txt
+已启用日志记录: /tmp/junit13002112333713547226/memento_test.txt
+已禁用日志记录: /tmp/junit13002112333713547226/memento_test.txt
+已加载文件: /tmp/junit13002112333713547226/memento_test.txt
+已切换到文件: /tmp/junit13002112333713547226/memento_test.txt
+工作区状态已恢复
+会话开始: session_1763993238497
+开始时间: 2025-11-24 22:07:18
+从文件加载工作区状态: .editor_workspace
+工作区状态已恢复
+已恢复工作区状态
+已加载文件: /tmp/junit2037158646663860292/manager_test.txt
+工作区状态保存到: .editor_workspace
+工作区状态已保存
+自动保存完成: 22:07:18
+会话开始: session_1763993238508
+开始时间: 2025-11-24 22:07:18
+从文件加载工作区状态: .editor_workspace
+工作区状态已恢复
+已恢复工作区状态
+已加载文件: /tmp/junit1733739237662440486/test1.txt
+已加载文件: /tmp/junit1733739237662440486/test2.txt
+已切换到文件: /tmp/junit1733739237662440486/test1.txt
+会话开始: session_1763993238525
+开始时间: 2025-11-24 22:07:18
+从文件加载工作区状态: .editor_workspace
+工作区状态已恢复
+已恢复工作区状态
+会话开始: session_1763993238544
+开始时间: 2025-11-24 22:07:18
+从文件加载工作区状态: .editor_workspace
+工作区状态已恢复
+已恢复工作区状态
+会话开始: session_1763993238550
+开始时间: 2025-11-24 22:07:18
+从文件加载工作区状态: .editor_workspace
+工作区状态已恢复
+已恢复工作区状态
+会话开始: session_1763993238555
+开始时间: 2025-11-24 22:07:18
+从文件加载工作区状态: .editor_workspace
+工作区状态已恢复
+已恢复工作区状态
+
+Test run finished after 1191 ms
+[        29 containers found      ]
+[         0 containers skipped    ]
+[        29 containers started    ]
+[         0 containers aborted    ]
+[        29 containers successful ]
+[         0 containers failed     ]
+[       134 tests found           ]
+[         0 tests skipped         ]
+[       134 tests started         ]
+[         0 tests aborted         ]
+[       134 tests successful      ]
+[         0 tests failed          ]
+
